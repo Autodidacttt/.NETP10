@@ -1,0 +1,58 @@
+@baseUrl = http://localhost:5080
+
+### Get all students
+GET {{baseUrl}}/api/students
+
+### Filter by department
+GET {{baseUrl}}/api/students?department=CE
+
+### Get one student
+GET {{baseUrl}}/api/students/3
+
+### Add a student
+POST {{baseUrl}}/api/students
+Content-Type: application/json
+
+{
+  "enrollmentNo": "92420103010",
+  "name": "Neha Joshi",
+  "email": "neha.joshi@marwadiuniversity.ac.in",
+  "department": "IT",
+  "semester": 5,
+  "cgpa": 8.75
+}
+
+### Invalid student (validation error -> 400)
+POST {{baseUrl}}/api/students
+Content-Type: application/json
+
+{
+  "enrollmentNo": "123",
+  "name": "",
+  "email": "wrong-email",
+  "department": "CE",
+  "semester": 12,
+  "cgpa": 11
+}
+
+### Update a student
+PUT {{baseUrl}}/api/students/2
+Content-Type: application/json
+
+{
+  "enrollmentNo": "92420103002",
+  "name": "Riya Shah",
+  "email": "riya.shah@marwadiuniversity.ac.in",
+  "department": "IT",
+  "semester": 6,
+  "cgpa": 9.25
+}
+
+### Delete a student
+DELETE {{baseUrl}}/api/students/1
+
+### Not found
+GET {{baseUrl}}/api/students/99
+
+### Exception middleware test
+GET {{baseUrl}}/api/error-test
